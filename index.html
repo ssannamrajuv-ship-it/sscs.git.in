@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SS Consultancy Services -  IT Consulting & Auditing Services</title>
+  <meta name="description" content="SS CS provides independent IT consulting, cybersecurity, ISO implementation, auditing, privacy, AI governance, CMMI, and business continuity advisory services." />
+  <style>
+    :root {
+      --navy: #003366;
+      --navy-dark: #002244;
+      --silver: #C0C0C0;
+      --green: #00A651;
+      --light: #f5f7fa;
+      --text: #222831;
+      --muted: #5f6b7a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "roboto", calibri, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background: #fff;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      border-bottom: 1px solid #e3e8ee;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand-text strong {
+      display: block;
+      color: var(--navy);
+      font-size: 22px;
+      letter-spacing: .5px;
+    }
+
+    .brand-text span {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    nav a:hover { color: var(--green); }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #008c44; }
+
+    .btn-outline {
+      border: 2px solid var(--navy);
+      color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 96px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      color: var(--silver);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { color: var(--green); }
+
+    .hero p {
+      color: #d8e1ea;
+      font-size: 18px;
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 16px;
+      padding: 28px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-card h3 {
+      color: var(--silver);
+      margin-bottom: 16px;
+    }
+
+    .hero-card ul { list-style: none; }
+
+    .hero-card li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      font-size: 15px;
+    }
+
+    .hero-card li:last-child { border-bottom: 0; }
+
+    section { padding: 82px 0; }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 46px;
+    }
+
+    .section-head h2 {
+      color: var(--navy);
+      font-size: clamp(28px, 3.4vw, 40px);
+      margin-bottom: 14px;
+    }
+
+    .section-head p { color: var(--muted); font-size: 17px; }
+
+    .services {
+      background: var(--light);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e3e8ee;
+      border-radius: 14px;
+      padding: 28px;
+      transition: .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--green);
+      box-shadow: 0 14px 30px rgba(0,51,102,.10);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(0,166,81,.10);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-size: 19px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 18px;
+      padding: 36px;
+    }
+
+    .about-box h3 { color: var(--silver); margin-bottom: 14px; }
+
+    .about-box ul { list-style: none; }
+
+    .about-box li {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+
+    .about-box li:last-child { border-bottom: 0; }
+
+    .engagement {
+      background: var(--light);
+    }
+
+    .engagement-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .engagement-item {
+      background: #fff;
+      border-radius: 14px;
+      padding: 26px;
+      border: 1px solid #e3e8ee;
+      text-align: center;
+    }
+
+    .engagement-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .engagement-item span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 42px;
+    }
+
+    form {
+      background: #fff;
+      border: 1px solid #e3e8ee;
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 14px 0 6px;
+      color: var(--navy);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cfd6de;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--green);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #008c44; }
+
+    .contact-details h3 { color: var(--navy); margin-bottom: 14px; }
+
+    .contact-details p { margin-bottom: 14px; color: var(--muted); }
+
+    footer {
+      background: var(--navy-dark);
+      color: #c9d4de;
+      padding: 34px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer strong { color: #fff; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .engagement-grid { grid-template-columns: 1fr 1fr; }
+      nav ul { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .cards, .engagement-grid { grid-template-columns: 1fr; }
+      .hero { padding: 70px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <div class="brand-icon">in</div>
+      <div class="brand-text">
+        <strong>SS</strong>
+        <span>IT Consulting & Auditing</span>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#engagement">Engagement</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Request Consultation</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Independent IT Consulting & Auditing</span>
+      <h1>Strengthen Cybersecurity, Compliance & <span>Operational Maturity</span></h1>
+      <p>
+        SS helps organizations improve cybersecurity posture, achieve compliance readiness,
+        strengthen governance, and build resilient IT processes through practical, audit-ready advisory
+        and implementation support.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Book a Consultation</a>
+        <a class="btn btn-outline" href="#services">Explore Services</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Core Capability Areas</h3>
+      <ul>
+        <li>ISO/IEC 27001 Implementation & Lead Auditing</li>
+        <li>Cybersecurity Assessments & Advisory</li>
+        <li>DPDP Act & Data Privacy Compliance</li>
+        <li>ISO/IEC 42001 AI Management System</li>
+        <li>SOC 1 / SOC 2 Readiness</li>
+        <li>CMMI Process Improvement</li>
+        <li>BCMS & Business Continuity</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>IT Consulting & Auditing Services</h2>
+      <p>
+        Practical advisory and implementation support designed to reduce risk, improve controls,
+        and prepare organizations for certification, customer audits, and regulatory expectations.
+      </p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Cybersecurity Advisory</h3>
+        <p>Cybersecurity posture assessments, control-gap analysis, security governance, risk treatment planning, and practical remediation roadmaps.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">✅</div>
+        <h3>ISO 27001 Services</h3>
+        <p>ISMS gap assessments, implementation support, risk assessment, Statement of Applicability, internal audits, management review, and certification readiness.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>IT & Security Audits</h3>
+        <p>Independent audits covering information security, IT governance, vendor risk, access management, asset management, and operational controls.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔐</div>
+        <h3>Privacy & DPDP Advisory</h3>
+        <p>Privacy gap assessments, data mapping, consent and notice reviews, DPDP implementation support, privacy policies, and compliance roadmaps.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>AI Governance</h3>
+        <p>ISO/IEC 42001 advisory, responsible-AI governance, AI risk assessment, policy development, and controls for secure and trustworthy AI adoption.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>SOC & Compliance Readiness</h3>
+        <p>SOC 1 and SOC 2 readiness assessments, control mapping, evidence preparation, policies, and audit-readiness support.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>CMMI & Process Improvement</h3>
+        <p>CMMI-based process consulting, maturity assessments, process documentation, implementation guidance, and continuous improvement support.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>BCMS & Resilience</h3>
+        <p>Business impact analysis, risk assessment, business continuity plans, disaster recovery advisory, testing support, and ISO 22301 readiness.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">☁️</div>
+        <h3>Cloud & IT Advisory</h3>
+        <p>Cloud governance, migration advisory, IT service improvement, vendor management, and technology-process alignment for business outcomes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div>
+      <div class="section-head">
+        <h2>Independent Expertise You Can Trust</h2>
+        <p>
+          SS is led by an independent IT consultant and ISO 27001:2022 Lead Auditor with more than
+          28 years of IT industry experience across cybersecurity, governance, risk, compliance,
+          auditing, and process improvement.
+        </p>
+      </div>
+      <p>
+        Engagements are practical and outcome-focused: from initial gap assessment and policy design to
+        implementation, internal audit, corrective-action support, and certification or customer-audit
+        readiness. Support is available through remote, onsite, and offsite engagement models.
+      </p>
+    </div>
+
+    <div class="about-box">
+      <h3>Why Choose SS</h3>
+      <ul>
+        <li>28+ years of IT industry experience</li>
+        <li>ISO 27001:2022 Lead Auditor expertise</li>
+        <li>Audit-ready documentation and evidence mapping</li>
+        <li>Practical, business-aligned compliance approach</li>
+        <li>Experience across ISO, SOC, NIST, CMMI, and privacy</li>
+        <li>Flexible remote, onsite, and offsite delivery</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="engagement" id="engagement">
+  <div class="container">
+    <div class="section-head">
+      <h2>Flexible Engagement Models</h2>
+      <p>Choose the support model that fits your organization’s maturity, timeline, and internal capacity.</p>
+    </div>
+
+    <div class="engagement-grid">
+      <div class="engagement-item">
+        <strong>Gap Assessment</strong>
+        <span>Identify control gaps, risks, and compliance priorities.</span>
+      </div>
+      <div class="engagement-item">
+        <strong>Implementation Support</strong>
+        <span>Build policies, controls, processes, and evidence packs.</span>
+      </div>
+      <div class="engagement-item">
+        <strong>Audit Readiness</strong>
+        <span>Prepare for certification, customer, and regulatory audits.</span>
+      </div>
+      <div class="engagement-item">
+        <strong>Retainer Advisory</strong>
+        <span>Ongoing governance, security, and compliance support.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <h2>Request a Consultation</h2>
+      <p>Share your requirement and receive practical guidance on the right starting point for your organization.</p>
+    </div>
+
+    <div class="contact-grid">
+      <form action="#" method="POST">
+        <label for="name">Full Name</label>
+        <input id="name" name="name" type="text" placeholder="Your name" required />
+
+        <label for="company">Company</label>
+        <input id="company" name="company" type="text" placeholder="Company name" />
+
+        <label for="email">Business Email</label>
+        <input id="email" name="email" type="email" placeholder="you@company.com" required />
+
+        <label for="service">Service Required</label>
+        <select id="service" name="service">
+          <option>ISO 27001 Implementation / Audit</option>
+          <option>Cybersecurity Assessment</option>
+          <option>DPDP / Privacy Compliance</option>
+          <option>ISO 42001 / AI Governance</option>
+          <option>SOC 1 / SOC 2 Readiness</option>
+          <option>CMMI / Process Improvement</option>
+          <option>BCMS / Business Continuity</option>
+          <option>Other IT Consulting Requirement</option>
+        </select>
+
+        <label for="message">Requirement</label>
+        <textarea id="message" name="message" placeholder="Briefly describe your requirement"></textarea>
+
+        <button type="submit">Submit Request</button>
+      </form>
+
+      <div class="contact-details">
+        <h3>Let’s Discuss Your Requirements</h3>
+        <p>
+          Whether you are beginning your ISO journey, preparing for an audit, improving cybersecurity
+          controls, or addressing privacy and AI-governance requirements, SS can provide independent,
+          practical support.
+        </p>
+        <p><strong>Email:</strong> your.email@example.com</p>
+        <p><strong>Phone:</strong> +91-XXXXXXXXXX</p>
+        <p><strong>Location:</strong> Hyderabad, Telangana, India</p>
+        <p><strong>LinkedIn:</strong> <a href="#">https://www.linkedin.com/in/sreeram-sailendra-av</a></p>
+        <a class="btn btn-outline" href="mailto:your.email@example.com">Email Directly</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><strong>SS</strong> — IT Consulting & Auditing Services</p>
+    <p>Cybersecurity • ISO & GRC • Privacy • AI Governance • CMMI • Business Continuity</p>
+    <p>© 2026 SS. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
